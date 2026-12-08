@@ -1,1 +1,28 @@
 
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+crash.log
+
+# Secrets et clés
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets.*
+
+# Ansible
+*.retry
+vault_pass*
+.vault_pass
+
+# Kubernetes (secrets non chiffrés)
+*-secret.yaml
+kubeconfig*
+
+# Divers
+*.log
+.DS_Store
