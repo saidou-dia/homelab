@@ -34,13 +34,13 @@ flowchart TD
 
 ## Matériel et rôles
 
-| Équipement | Rôle | Détails |
-|------------|------|---------|
-| FortiGate 600D | Pare-feu, NAT, accès WAN, VPN, filtrage inter-VLAN | |
-| MikroTik CCR1009 | Routeur L3, gateways des VLAN, trunks vers les hyperviseurs | |
-| Proxmox PVE1 | Production | CPU / RAM / stockage : `<à compléter>` |
-| Proxmox PVE2 | Pré-production et sauvegarde | CPU / RAM / stockage : `<à compléter>` |
-| Proxmox PVE3 | Lab et SOC | CPU / RAM / stockage : `<à compléter>` |
+| Équipement | Rôle |
+|------------|------|
+| FortiGate 600D | Pare-feu, NAT, accès WAN, VPN, filtrage inter-VLAN |
+| MikroTik CCR1009 | Routeur L3, gateways des VLAN, trunks vers les hyperviseurs |
+| Proxmox PVE1 | Hyperviseur de production |
+| Proxmox PVE2 | Hyperviseur de pré-production et de sauvegarde |
+| Proxmox PVE3 | Hyperviseur de lab et de SOC |
 
 ## Plan d'adressage VLAN
 
@@ -94,24 +94,24 @@ Les détails de configuration (règles, objets, ports d'administration) ne sont 
 
 | Dossier | Contenu |
 |---------|---------|
-| [`network/`](network) | Plan d'adressage, VLANs, routage, schémas |
-| [`virtualization/`](virtualization) | Configuration des hyperviseurs Proxmox |
-| [`security/`](security) | Durcissement, politique de filtrage, secrets |
-| [`monitoring/`](monitoring) | Wazuh, Splunk, alertes |
-| [`database/`](database) | Bases de données et sauvegardes |
-| [`services/`](services) | Services hébergés |
-| [`system/`](system) | Scripts et configurations système |
+| [`network/`](network) | Plan d'adressage, VLANs, routage, schémas (en cours) |
+| [`virtualization/`](virtualization) | Configuration des hyperviseurs Proxmox (en cours) |
+| [`security/`](security) | Durcissement, politique de filtrage, secrets (en cours) |
+| [`monitoring/`](monitoring) | Wazuh, Splunk, alertes (en cours) |
+| [`database/`](database) | Bases de données et sauvegardes (à venir) |
+| [`services/`](services) | Services hébergés (à venir) |
+| [`system/`](system) | Scripts et configurations système (à venir) |
 | [`ansible/`](ansible) | Automatisation de la configuration |
 | [`terraform/`](terraform) | Provisionnement (à venir) |
 | [`kubernetes/`](kubernetes) | Orchestration (à venir) |
 | [`cloud/`](cloud) | Ressources cloud (à venir) |
-| [`docs/`](docs) | Documentation et schémas |
+| [`docs/`](docs) | Documentation et schémas (en cours) |
 | [`.github/workflows/`](.github/workflows) | Pipelines CI/CD |
 
 ## Sécurité
 
 - Aucun secret n'est versionné (voir `.gitignore`) : mots de passe, clés, tokens, fichiers d'état Terraform.
-- Réseau segmenté par VLAN, avec filtrage inter-VLAN par le pare-feu.
+- Réseau segmenté par VLAN, avec filtrage inter-VLAN par le pare-feu (en cours de validation).
 - Administration depuis un réseau de management dédié.
 - Sauvegardes centralisées sur PBS, supervision par Wazuh et Splunk.
 
@@ -124,6 +124,7 @@ Suivi détaillé dans le tableau GitHub Projects « Homelab roadmap ».
 - [ ] Ajouter le schéma réseau détaillé dans `docs/`
 - [ ] Vérifier que le trafic inter-VLAN traverse bien le FortiGate
 - [ ] Documenter la stratégie de sauvegarde et de restauration (dont copie hors site)
-- [ ] Compléter les caractéristiques matérielles
+- [ ] Documenter le DNS et le DHCP
+- [ ] Ajouter les caractéristiques matérielles des hyperviseurs
 - [ ] Automatiser la configuration avec Ansible
 - [ ] Ajouter des captures du tableau de bord Proxmox et de la supervision (informations sensibles masquées)
