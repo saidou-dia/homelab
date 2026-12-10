@@ -1,0 +1,8 @@
+---
+# Paquets essentiels à installer
+system_package_list:
+  - vim
+  - git
+  - htop
+  - curl
+  - wget
