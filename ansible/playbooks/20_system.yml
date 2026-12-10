@@ -1,0 +1,6 @@
+---
+# Playbook en attente de contenu
+- name: System (à compléter)
+  hosts: all
+  gather_facts: false
+  tasks: []
