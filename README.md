@@ -101,7 +101,7 @@ Les détails de configuration (règles, objets, ports d'administration) ne sont 
 | [`database/`](database) | Bases de données et sauvegardes (à venir) |
 | [`services/`](services) | Services hébergés (à venir) |
 | [`system/`](system) | Scripts et configurations système (à venir) |
-| [`ansible/`](ansible) | Automatisation de la configuration |
+| [`ansible/`](ansible) | Automatisation de la configuration (en cours) |
 | [`terraform/`](terraform) | Provisionnement (à venir) |
 | [`kubernetes/`](kubernetes) | Orchestration (à venir) |
 | [`cloud/`](cloud) | Ressources cloud (à venir) |
