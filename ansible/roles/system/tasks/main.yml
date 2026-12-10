@@ -7,4 +7,3 @@
 # Mettre à jour tous les systèmes (PVE et VMs)
 - name: Mettre à jour tous les systèmes
   ansible.builtin.import_tasks: update.yml
-
