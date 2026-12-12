@@ -18,26 +18,29 @@ Homelab personnel, hébergé à la maison, qui reproduit une petite infrastructu
 
 ## Architecture
 
-Principe : le **MikroTik CCR1009** est la passerelle de tous les VLAN et assure le routage inter-VLAN. Le **FortiGate 600D** assure le filtrage, le NAT et l'accès Internet. Les deux sont reliés par un lien de transit L3 dédié (réseau /30), indépendant des VLAN.
+Principe : le **FortiGate 600D** est la passerelle des VLAN 10 à 70. Il assure le routage inter-VLAN, le filtrage, le NAT et l'accès Internet. Le **MikroTik CCR1009** transporte les VLAN vers les hyperviseurs et reste la passerelle du seul VLAN 88 (management).
+
+Deux liens relient les équipements : un trunk pour les VLAN 10 à 70 et un transit L3 (/30) pour le management.
 
 ```mermaid
 flowchart TD
-    NET[Internet] --> FG["FortiGate 600D<br/>Firewall / NAT / VPN"]
-    FG -->|"transit L3 /30"| CCR["MikroTik CCR1009<br/>Routeur L3 / gateways VLAN"]
+    NET[Internet] --> FG["FortiGate 600D<br/>Gateways VLAN 10-70 / Firewall / NAT / VPN"]
+    FG ---|"port13 - ether6 : trunk VLAN 10-70"| CCR["MikroTik CCR1009<br/>Transport VLAN / gateway VLAN 88"]
+    FG ---|"port12 - ether7 : transit L3 /30"| CCR
     CCR -->|trunk| PVE1["PVE1 - Production<br/>VLAN 20, 60, 70, 88"]
     CCR -->|trunk| PVE2["PVE2 - Pré-prod / Backup<br/>VLAN 10, 20, 30, 88"]
     CCR -->|trunk| PVE3["PVE3 - Lab / SOC<br/>VLAN 40, 50, 88"]
     CCR -->|access| ADM["PC d'administration<br/>VLAN 88"]
 ```
 
-> Un schéma plus détaillé (ports, liens physiques) sera ajouté dans `docs/`.
+> Topologie détaillée : [`network/diagrams/topologie.md`](network/diagrams/topologie.md).
 
 ## Matériel et rôles
 
 | Équipement | Rôle |
 |------------|------|
-| FortiGate 600D | Pare-feu, NAT, accès WAN, VPN, filtrage inter-VLAN |
-| MikroTik CCR1009 | Routeur L3, gateways des VLAN, trunks vers les hyperviseurs |
+| FortiGate 600D | Gateways des VLAN 10 à 70, routage et filtrage inter-VLAN, NAT, accès WAN, VPN |
+| MikroTik CCR1009 | Trunks vers les hyperviseurs, gateway du VLAN 88 |
 | Proxmox PVE1 | Hyperviseur de production |
 | Proxmox PVE2 | Hyperviseur de pré-production et de sauvegarde |
 | Proxmox PVE3 | Hyperviseur de lab et de SOC |
@@ -55,7 +58,7 @@ flowchart TD
 | 70 | DB | 10.0.70.0/24 |
 | 88 | MGMT | 192.168.88.0/24 |
 
-La passerelle de chaque VLAN est l'adresse `.1` de son réseau, portée par le CCR.
+La passerelle de chaque VLAN est l'adresse `.1` de son réseau, portée par le FortiGate (VLAN 10 à 70) ou par le CCR (VLAN 88).
 
 ## Répartition sur les hyperviseurs
 
@@ -79,6 +82,8 @@ La passerelle de chaque VLAN est l'adresse `.1` de son réseau, portée par le C
 | VMs de test | Expérimentations | 40 |
 
 ## Politique de filtrage (cible)
+
+> **État actuel** : le VLAN 40 (LAB) est isolé (DNS des contrôleurs de domaine et Internet uniquement). Les autres VLAN internes communiquent encore librement entre eux (règles temporaires). La liste ci-dessous est la cible.
 
 - **Internet** : accès via le FortiGate avec NAT. Les VLAN BACKUP (30) et DB (70) n'ont pas d'accès direct à Internet.
 - **Application vers base de données** : seul le flux MySQL (TCP 3306) du VLAN 60 vers le VLAN 70 est autorisé.
@@ -111,7 +116,7 @@ Les détails de configuration (règles, objets, ports d'administration) ne sont 
 ## Sécurité
 
 - Aucun secret n'est versionné (voir `.gitignore`) : mots de passe, clés, tokens, fichiers d'état Terraform.
-- Réseau segmenté par VLAN, avec filtrage inter-VLAN par le pare-feu (en cours de validation).
+- Réseau segmenté par VLAN, avec filtrage par le pare-feu : LAB isolé, durcissement des autres VLAN en cours.
 - Administration depuis un réseau de management dédié.
 - Sauvegardes centralisées sur PBS, supervision par Wazuh et Splunk.
 
@@ -121,8 +126,9 @@ Suivi détaillé dans le tableau GitHub Projects « Homelab roadmap ».
 
 - [x] Ajouter un `.gitignore`
 - [ ] Activer le secret scanning du dépôt
-- [ ] Ajouter le schéma réseau détaillé dans `docs/`
-- [ ] Vérifier que le trafic inter-VLAN traverse bien le FortiGate
+- [x] Ajouter le schéma réseau dans `network/diagrams/`
+- [x] Faire passer le trafic inter-VLAN par le FortiGate
+- [ ] Remplacer les règles temporaires par la politique cible
 - [ ] Documenter la stratégie de sauvegarde et de restauration (dont copie hors site)
 - [ ] Documenter le DNS et le DHCP
 - [ ] Ajouter les caractéristiques matérielles des hyperviseurs
