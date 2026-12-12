@@ -6,8 +6,9 @@ flowchart TD
   BOX ---|port9| FGT[FortiGate 600D<br>passerelle VLAN 10-70 + filtrage]
   FGT ---|port12 / ether7<br>transit 192.168.99.0/30| CCR[MikroTik CCR1009]
   FGT ---|port13 / ether6<br>VLAN 10-70| CCR
+  FGT ---|mgmt / ether5<br>administration| CCR
   CCR ---|ether1-3 trunks| PVE[Proxmox PVE1-3]
-  CCR ---|ether4-5 VLAN 88| ADM[Administration]
+  CCR ---|ether4 VLAN 88| ADM[Administration]
 ```
 
 ## Réseaux

@@ -20,13 +20,14 @@ Homelab personnel, hébergé à la maison, qui reproduit une petite infrastructu
 
 Principe : le **FortiGate 600D** est la passerelle des VLAN 10 à 70. Il assure le routage inter-VLAN, le filtrage, le NAT et l'accès Internet. Le **MikroTik CCR1009** transporte les VLAN vers les hyperviseurs et reste la passerelle du seul VLAN 88 (management).
 
-Deux liens relient les équipements : un trunk pour les VLAN 10 à 70 et un transit L3 (/30) pour le management.
+Trois liens relient les équipements : un trunk pour les VLAN 10 à 70, un transit L3 (/30) pour le VLAN 88 et le port mgmt du FortiGate, dédié à son administration.
 
 ```mermaid
 flowchart TD
     NET[Internet] --> FG["FortiGate 600D<br/>Gateways VLAN 10-70 / Firewall / NAT / VPN"]
     FG ---|"port13 - ether6 : trunk VLAN 10-70"| CCR["MikroTik CCR1009<br/>Transport VLAN / gateway VLAN 88"]
     FG ---|"port12 - ether7 : transit L3 /30"| CCR
+    FG ---|"mgmt - ether5 : administration du FortiGate"| CCR
     CCR -->|trunk| PVE1["PVE1 - Production<br/>VLAN 20, 60, 70, 88"]
     CCR -->|trunk| PVE2["PVE2 - Pré-prod / Backup<br/>VLAN 10, 20, 30, 88"]
     CCR -->|trunk| PVE3["PVE3 - Lab / SOC<br/>VLAN 40, 50, 88"]
