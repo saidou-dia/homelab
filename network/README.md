@@ -33,7 +33,7 @@ Documentation publique de l'architecture réseau du homelab. La configuration d�
 
 La passerelle de chaque VLAN est l'adresse `.1` du réseau.
 
-## VLAN autorisés par hyperviseur
+## VLAN autorisés par hyperviseur (vérifié)
 
 | Hyperviseur | VLAN |
 |-------------|------|
@@ -62,6 +62,7 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 | Connectivité CCR vers FortiGate (transit) | 0 % de perte | ✅ |
 | Accès Internet depuis le CCR et le FortiGate | 0 % de perte | ✅ |
 | Accès au réseau d'administration depuis le poste admin | Réponse | ✅ |
+| Les bridges Proxmox n'autorisent que les VLAN prévus (`bridge-vids`) | Une ligne par nœud | ✅ |
 | Le trafic inter-VLAN traverse le FortiGate et est journalisé | Flux visible dans les logs | ⏳ en cours |
 | Un flux non autorisé (par exemple LAB vers DB) est refusé | Refus journalisé | ⏳ en cours |
 | VLAN BACKUP et DB sans accès Internet | Échec de sortie | ⏳ en cours |
@@ -71,3 +72,7 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 - Schéma détaillé des liens physiques et des ports
 - DNS et DHCP
 - Stratégie de sauvegarde et de restauration
+
+## Améliorations prévues
+
+- Restreindre aussi les VLAN tagués par port sur le CCR (optionnel)
