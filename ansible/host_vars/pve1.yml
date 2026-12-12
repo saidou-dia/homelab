@@ -1,2 +1,2 @@
-ansible_host: 192.168.1.10
+ansible_host: 192.168.88.11
 ansible_user: root
