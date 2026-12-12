@@ -33,9 +33,9 @@ Documentation publique de l'architecture réseau du homelab. La configuration d�
 | 20 | SERVERS | 10.0.20.0/24 | Contrôleurs de domaine, WSUS, serveurs |
 | 30 | BACKUP | 10.0.30.0/24 | Proxmox Backup Server |
 | 40 | LAB | 10.0.40.0/24 | VMs de test |
-| 50 | SOC | 10.0.50.0/24 | Wazuh, Splunk |
-| 60 | APP | 10.0.60.0/24 | Applications |
-| 70 | DB | 10.0.70.0/24 | Bases de données |
+| 50 | SOC | 10.0.50.0/24 | Wazuh (Splunk prévu) |
+| 60 | APP | 10.0.60.0/24 | Applications (prévu) |
+| 70 | DB | 10.0.70.0/24 | Bases de données (prévu) |
 | 88 | MGMT | 192.168.88.0/24 | Administration |
 
 La passerelle de chaque VLAN est l'adresse `.1` du réseau (FortiGate pour les VLAN 10 à 70, CCR pour le VLAN 88).
@@ -58,7 +58,7 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 - APP vers DB : MySQL uniquement (TCP 3306)
 - SERVERS et BACKUP : flux de sauvegarde (PBS, NFS, SMB, SSH, HTTPS)
 - USERS vers SERVERS : NTP, HTTPS, DHCP, Active Directory
-- Équipements vers SOC : journaux pour Wazuh et Splunk
+- Équipements vers SOC : journaux pour Wazuh (Splunk prévu)
 
 **Accès Internet à bloquer** : BACKUP et DB.
 
