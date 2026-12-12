@@ -78,7 +78,7 @@ La passerelle de chaque VLAN est l'adresse `.1` de son réseau, portée par le C
 | Splunk | Analyse de logs | 50 |
 | VMs de test | Expérimentations | 40 |
 
-## Politique de filtrage
+## Politique de filtrage (cible)
 
 - **Internet** : accès via le FortiGate avec NAT. Les VLAN BACKUP (30) et DB (70) n'ont pas d'accès direct à Internet.
 - **Application vers base de données** : seul le flux MySQL (TCP 3306) du VLAN 60 vers le VLAN 70 est autorisé.
