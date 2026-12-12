@@ -63,7 +63,7 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 | Accès Internet depuis le CCR et le FortiGate | 0 % de perte | ✅ |
 | Accès au réseau d'administration depuis le poste admin | Réponse | ✅ |
 | Les bridges Proxmox n'autorisent que les VLAN prévus (`bridge-vids`) | Une ligne par nœud | ✅ |
-| Le trafic inter-VLAN traverse le FortiGate et est journalisé | Flux visible dans les logs | ⏳ en cours |
+| Le trafic inter-VLAN traverse le FortiGate et est journalisé | Flux visible dans les logs | ❌ non conforme (routé directement par le CCR) |
 | Un flux non autorisé (par exemple LAB vers DB) est refusé | Refus journalisé | ⏳ en cours |
 | VLAN BACKUP et DB sans accès Internet | Échec de sortie | ⏳ en cours |
 
@@ -76,3 +76,17 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 ## Améliorations prévues
 
 - Restreindre aussi les VLAN tagués par port sur le CCR (optionnel)
+
+## Routage et filtrage
+
+- FortiGate 600D : passerelle des VLAN 10 à 70 (port13, VLAN tagués) et filtrage.
+- MikroTik CCR1009 : transport des VLAN, passerelle du VLAN 88 (management).
+- VLAN 40 (LAB) : isolé ; accès Internet et DNS des contrôleurs de domaine uniquement.
+- Autres VLAN internes : règles temporaires permissives, durcissement à faire.
+
+### Liens FortiGate ↔ CCR
+
+| FortiGate | CCR | Rôle |
+|---|---|---|
+| port12 | ether7 | Transit (VLAN 88 et CCR) |
+| port13 | ether6 | Trunk des VLAN 10 à 70 |
