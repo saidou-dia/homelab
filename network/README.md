@@ -75,7 +75,7 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 | Le trafic inter-VLAN passe par le FortiGate | Passerelles sur le FortiGate | ✅ |
 | Flux visibles dans les logs du FortiGate | Entrées dans Forward Traffic | ⏳ à vérifier |
 | LAB vers un serveur interne (TCP 445) | Refus | ✅ |
-| VLAN BACKUP et DB sans accès Internet | Échec de sortie | ❌ pas encore appliqué |
+| VLAN BACKUP et DB sans accès Internet | Échec de sortie | ⏳ règle en place, à tester |
 | Relais DHCP du VLAN 10 via le FortiGate | Adresse obtenue | ⏳ à tester |
 
 ## À documenter
