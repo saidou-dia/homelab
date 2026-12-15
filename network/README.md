@@ -73,8 +73,9 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 | Accès au réseau d'administration depuis le poste admin | Réponse | ✅ |
 | Les bridges Proxmox n'autorisent que les VLAN prévus (`bridge-vids`) | Une ligne par nœud | ✅ |
 | Le trafic inter-VLAN passe par le FortiGate | Passerelles sur le FortiGate | ✅ |
-| Flux visibles dans les logs du FortiGate | Entrées dans Forward Traffic | ⏳ à vérifier |
+| Flux visibles dans les logs du FortiGate | Entrées dans Forward Traffic | ✅ |
 | LAB vers un serveur interne (TCP 445) | Refus | ✅ |
+| Un poste du VLAN 10 joint les contrôleurs de domaine à travers le FortiGate (DNS, Kerberos, LDAP, RPC) | Flux accepté et journalisé | ✅ |
 | VLAN BACKUP et DB sans accès Internet | Échec de sortie | ⏳ règle en place, à tester |
 | Relais DHCP du VLAN 10 via le FortiGate | Adresse obtenue | ⏳ à tester |
 
