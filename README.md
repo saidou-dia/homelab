@@ -77,8 +77,8 @@ La passerelle de chaque VLAN est l'adresse `.1` de son réseau, portée par le F
 | WSUS | Mises à jour Windows | 20 |
 | MySQL / MariaDB, MSSQL | Bases de données | 70 |
 | Applications de production | Applications métier de test | 60 |
-| Proxmox Backup Server (PBS) | Sauvegarde des VMs | 30 |
-| Wazuh | SIEM / HIDS | 50 |
+| Proxmox Backup Server (PBS) (disque de sauvegarde à connecter) | Sauvegarde des VMs | 30 |
+| Wazuh (à réinstaller) | SIEM / HIDS | 50 |
 | Splunk | Analyse de logs | 50 |
 | VMs de test | Expérimentations | 40 |
 
