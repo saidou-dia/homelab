@@ -77,7 +77,7 @@ Seuls les VLAN nécessaires sont autorisés sur chaque bridge, ce qui limite la 
 | LAB vers un serveur interne (TCP 445) | Refus | ✅ |
 | Un poste du VLAN 10 joint les contrôleurs de domaine à travers le FortiGate (DNS, Kerberos, LDAP, RPC) | Flux accepté et journalisé | ✅ |
 | VLAN BACKUP et DB sans accès Internet | Échec de sortie | ⏳ règle en place, à tester |
-| Relais DHCP du VLAN 10 via le FortiGate | Adresse obtenue | ⏳ à tester |
+| Relais DHCP du VLAN 10 via le FortiGate | Adresse obtenue | ✅ |
 
 ## À documenter
 
