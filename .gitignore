@@ -26,3 +26,9 @@ kubeconfig*
 *.log
 .DS_Store
 
+
+# clés
+id_*
+*.pem
+*.key
+*.pub
